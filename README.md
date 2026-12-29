@@ -1,4 +1,4 @@
-# Plate2Plan
+# Plate2Plan 
 
 Plate2Plan is an open-source personal nutrition and meal-planning assistant. It turns meal photos into ingredient lists and macro estimates, searches suitable recipes, and creates a weekly plan that respects calorie, protein, fibre and budget limits.
 
