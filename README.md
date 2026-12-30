@@ -59,6 +59,38 @@ uv run dvc push
 Commit the resulting `.dvc` file and Git ignore changes, not the database
 itself. Use `uv run dvc pull` to retrieve tracked data.
 
+### Local experiment tracking
+
+From the repository root, start the MLflow tracking server:
+
+```bash
+mkdir -p .mlflow
+uv run mlflow server --host 127.0.0.1 --port 5000 \
+  --backend-store-uri sqlite:///.mlflow/mlflow.db \
+  --artifacts-destination ./.mlflow/artifacts
+```
+
+Open [MLflow](http://127.0.0.1:5000) in a browser. In a separate terminal,
+point experiment code to the server:
+
+```bash
+export MLFLOW_TRACKING_URI=http://127.0.0.1:5000
+```
+
+For example, run `uv run python` and log a run:
+
+```python
+import mlflow
+
+mlflow.set_experiment("plate2plan")
+with mlflow.start_run():
+    mlflow.log_param("baseline", "example")
+    mlflow.log_metric("score", 0.5)
+```
+
+The SQLite database and artifacts stay in `.mlflow/`, which is ignored by Git.
+Run the server from the repository root each time to reuse them.
+
 ## Architecture
 
 ```text

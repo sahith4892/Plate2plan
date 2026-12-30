@@ -8,4 +8,5 @@ dependencies = []
 [dependency-groups]
 dev = [
     "dvc>=3.68.0",
+    "mlflow>=3.19.0",
 ]
