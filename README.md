@@ -23,37 +23,41 @@ The project is a working portfolio application, not only a collection of models.
 
 The model provides estimates and recommendations. Nutrition lookup and optimisation remain deterministic rather than being delegated to the language model.
 
-## Project status
+## Roadmap and status
 
-| Area | Status |
-| --- | --- |
-| Repository and environment | In progress |
-| Photo-to-macro recogniser | Not started |
-| Recipe RAG | Not started |
-| Meal-plan optimiser | Not started |
-| MCP agent | Not started |
-| Agent post-training | Not started |
-| Synthetic image experiment | Not started |
-| PWA deployment | Not started |
+Follow progress in [GitHub milestones](https://github.com/sahith4892/Plate2plan/milestones) and [roadmap issues](https://github.com/sahith4892/Plate2plan/issues?q=is%3Aissue%20label%3Aroadmap).
 
-**Current milestone:** Milestone 1 — setup and data.
+## Getting started
 
-**Working constraints:** Apple Silicon Mac, no cloud GPU, approximately 10 hours per week and a 14-week target.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
 
-## Plan and milestones
+```bash
+uv sync
+uv run python --version
+```
 
-| Milestone | Weeks | Objective | Deliverable | Status |
-| --- | --- | --- | --- | --- |
-| 1. Setup and data | 1 | Create the repository; configure `uv`, DVC and MLflow; acquire datasets; map ingredient names | Reproducible environment and data card | In progress |
-| 2. Photo to macros | 2–4 | Build nutrition lookup, VLM recognition and portion estimation | Nutrition5k benchmark plus weighed-meal evaluation | Not started |
-| 3. RAG and meal planning | 5–6 | Add hybrid recipe retrieval, reranking and OR-Tools optimisation | Retrieval metrics and constraint-satisfaction rate | Not started |
-| 4. Working assistant | 7 | Integrate a LangGraph agent, MCP tools and FastAPI | Baseline agent evaluation | Not started |
-| 5. Agent post-training | 8–9 | Apply SFT, then DPO | Base vs SFT vs SFT+DPO vs hosted-model comparison | Not started |
-| 6. Synthetic training data | 10–12 | Fine-tune and distill a diffusion LoRA; run a synthetic-data ablation | FID/CLIP scores and recogniser F1 by synthetic-data ratio | Not started |
-| 7. Deployment | 13 | Add Docker services, tracing, quantisation and phone access | Live PWA and speed/memory benchmarks | Not started |
-| 8. Portfolio | 14 | Publish documentation, architecture, model cards and a demo | Portfolio-ready repository | Not started |
+The project pins Python 3.12. `uv sync` creates the local `.venv` and installs dependencies from `uv.lock`; no application dependencies have been added yet.
 
-Completion means that the milestone's evaluation and documented deliverable are complete, not simply that code has been written.
+### Versioned data
+
+DVC is installed as a development dependency. The default `onedrive` remote is
+configured locally and is not committed to Git. On another machine, configure
+it with:
+
+```bash
+uv run dvc remote add --local -d onedrive "/path/to/onedrive/data"
+```
+
+To version a SQLite database stored in this repository, first close all
+applications using it so the file is a consistent snapshot, then run:
+
+```bash
+uv run dvc add data/example.sqlite
+uv run dvc push
+```
+
+Commit the resulting `.dvc` file and Git ignore changes, not the database
+itself. Use `uv run dvc pull` to retrieve tracked data.
 
 ## Architecture
 
